@@ -1,0 +1,12 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hello Occupancy"
+      }
+    },
+    "abort": {
+      "already_configured": "Hello Occupancy is already set up."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "hello_occupancy",
+  "name": "Hello Occupancy",
+  "version": "0.1.0",
+  "documentation": "https://github.com/Hankanman/hello-occupancy",
+  "issue_tracker": "https://github.com/Hankanman/hello-occupancy/issues",
+  "codeowners": ["@Hankanman"],
+  "config_flow": true,
+  "dependencies": [],
+  "requirements": [],
+  "iot_class": "calculated"
+}
