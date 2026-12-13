@@ -16,15 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
-      # Until the next ha-harness release, which fixes running from a checkout
-      # whose custom_components has no __init__.py, run the harness from main.
-      # Afterwards: uvx --from ha-harness harness ...
       - name: Build the house and start Home Assistant
-        run: uvx --from git+https://github.com/Hankanman/HA-Harness@main harness new --name ci --days 2 --detach --no-simulate
+        run: uvx --from ha-harness harness new --name ci --days 2 --detach --no-simulate
       - name: Check the integration set up
-        run: uvx --from git+https://github.com/Hankanman/HA-Harness@main harness info --name ci
+        run: uvx --from ha-harness harness info --name ci
       - name: Score it against what the harness knows
-        run: uvx --from git+https://github.com/Hankanman/HA-Harness@main harness score --name ci
+        run: uvx --from ha-harness harness score --name ci
       - name: Show the log if it failed
         if: failure()
         run: tail -n 100 instances/ci/home-assistant.log
